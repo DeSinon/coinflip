@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coinflip Clash</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">◑</div>
+        <div>
+          <h1>Coinflip Clash</h1>
+          <p>Real shared leaderboard. Flip responsibly.</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input id="nameInput" placeholder="your name" maxlength="18" />
+        <button id="joinBtn">Join</button>
+        <button id="changeBtn" class="ghost" disabled>Change player</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="play card">
+        <div class="playerRow">
+          <div class="playerLabel">Playing as</div>
+          <div id="currentPlayer" class="playerName">—</div>
+        </div>
+
+        <div class="coinStage">
+          <button id="flipBtn" class="flipBtn" disabled>
+            <div class="coin" id="coin">
+              <div class="face heads">H</div>
+              <div class="face tails">T</div>
+            </div>
+            <div class="flipText">Flip</div>
+          </button>
+          <div id="result" class="result"> </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="statLabel">Your flips</div>
+            <div id="yourFlips" class="statValue">0</div>
+          </div>
+          <div class="stat">
+            <div class="statLabel">Heads streak (now)</div>
+            <div id="headsStreakNow" class="statValue">0</div>
+          </div>
+          <div class="stat">
+            <div class="statLabel">Tails streak (now)</div>
+            <div id="tailsStreakNow" class="statValue">0</div>
+          </div>
+          <div class="stat">
+            <div class="statLabel">Best heads streak</div>
+            <div id="bestHeads" class="statValue">0</div>
+          </div>
+          <div class="stat">
+            <div class="statLabel">Best tails streak</div>
+            <div id="bestTails" class="statValue">0</div>
+          </div>
+          <div class="stat">
+            <div class="statLabel">Total flips (site)</div>
+            <div id="siteTotal" class="statValue">0</div>
+          </div>
+        </div>
+
+        <div class="historyWrap">
+          <div class="historyTitle">Recent flips</div>
+          <div id="history" class="history"></div>
+        </div>
+      </section>
+
+      <aside class="board card">
+        <div class="boardHeader">
+          <h2>Leaderboard</h2>
+          <div id="playerCount" class="pill">0 players</div>
+        </div>
+        <div id="boardList" class="boardList"></div>
+        <div class="boardFooter">
+          <button id="sortFlips" class="ghost small active">Sort: flips</button>
+          <button id="sortBest" class="ghost small">Sort: best streak</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Hosted on GitHub Pages + Firebase.</span>
+    </footer>
+  </div>
+
+  <!-- Firebase + app -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
